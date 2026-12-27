@@ -2,6 +2,8 @@
 
 # CoreXY truck loader
 
+[Build gallery (74 photos)](gallery/README.md) · [Photo archive (PDF)](gallery/16_CoreXY_Photos.pdf)
+
 I built a gantry to load 20 boxes onto a model truck. My Python planner chooses positions that bring the combined center of mass as close as possible to the center of the bed. In the later version, the planner sends moves over USB to an ESP32 that controls the gantry, the vertical lift and the vacuum gripper.
 
 I built it for the All-Russian School Olympiad (Technology, robotics track). In 2025 I was a prize-winner at the regional stage with it and reached the national final.
