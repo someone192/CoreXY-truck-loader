@@ -1,3 +1,5 @@
+[Engineering portfolio and project notes](PORTFOLIO.md)
+
 # CoreXY truck loader
 
 A gantry robot built to load boxes into a model truck bed so the load stays balanced. A Python program decides where each box should go, so the center of mass of the whole load ends up in the middle of the bed. Then it sends the moves over USB to an ESP32, which drives a CoreXY gantry, a Z axis and a vacuum gripper.
