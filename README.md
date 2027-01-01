@@ -6,13 +6,13 @@
 
 [Drawings and electronics](design/README.md) · [Engineering archive (PDF)](design/17_CoreXY_Drawings_and_Electronics.pdf)
 
-I built a gantry to load 20 boxes onto a model truck. My Python planner chooses positions that bring the combined center of mass as close as possible to the center of the bed. In the later version, the planner sends moves over USB to an ESP32 that controls the gantry, the vertical lift and the vacuum gripper.
+I built a gantry to load a model truck. I tested the vacuum gripper with empty jars. I never finished the moving truck platform. The [simulation](media/planning.mp4) shows a plan for 20 boxes. The [hardware test](media/carriage.mp4) shows unloaded motion. My Python planner chooses positions that bring the combined center of mass as close as possible to the center of the bed. In the later version, the planner sends moves over USB to an ESP32 that controls the gantry, the vertical lift and the vacuum gripper.
 
 I built it for the All-Russian School Olympiad (Technology, robotics track). In 2025 I was a prize-winner at the regional stage with it and reached the national final.
 
 Photos of the build and my other robots: https://someone192.github.io
 
-![The steel frame right after I welded it](https://someone192.github.io/img/loader-frame.jpg)
+![Welded steel frame in the workshop](media/frame.jpg)
 
 ![Early hand-soldered prototype](media/prototype.jpg)
 
@@ -60,7 +60,7 @@ The archived script opens `COM18` at 115200 baud and sends motion commands. The 
 
 ## Who did what
 
-I designed the frame in FreeCAD and welded it, soldered the control board, designed a PCB for it, and wrote the firmware and the planner. My robotics teacher helped me with the code.
+I designed the frame in FreeCAD, welded it, designed the boards, soldered the controls and wrote the planner and firmware. My father advised me on welding. My teacher helped with idler placement and debugging. A friend helped me assemble and debug the loader. I used AI tools for coding and animations. I incorporated some AI-generated code in my robotics work.
 
 ## Status
 
@@ -71,8 +71,15 @@ Known problems in this version:
 - The planner only works right if the masses are listed from heaviest to lightest. Otherwise boxes go to the wrong cells.
 - The last row of the pickup zone is at Y = 515.6 mm, but the firmware stops at 500 mm, so the commanded position falls about 15.6 mm short.
 - Every `G0` command switches the vacuum. If one command gets lost, pick and place swap for every box after it. Gripping should be a separate command.
-- In a 30-run comparison, simulated annealing and random swaps both produced a calculated center-of-mass offset of about 0.3 mm. I no longer have the raw logs. The video shows an unloaded run.
+- The motor signs for X and Y in homeXY() appear reversed relative to moveToXY(). The physical axis mapping is unverified.
+- The planner has no overall timeout while waiting for the controller’s reply.
 - The X/Y limit switches are on GPIO34 and GPIO35. These ESP32 pins have no internal pull-down resistors, so the board has to have its own. I still need to check that mine does.
+
+## Checking the plan offline
+
+In a later [software review](https://someone192.github.io/files/report.pdf#page=4), I compared two search rules on one example with 20 masses. Over 30 runs, accepting only improvements gave a lower mean best offset (0.131 mm) than simulated annealing (0.234 mm). The animation shows one run with a best offset of 0.33 mm. These figures describe a mathematical model. I did not measure placement accuracy.
+
+[Download the offline comparison and CSV files](https://someone192.github.io/files/calculations.zip). The offline script has no robot I/O.
 
 ## Experiments that are not in the robot yet
 

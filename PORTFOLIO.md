@@ -10,7 +10,7 @@ I adapted a 3D printer’s belt drive to place boxes in a model truck bed. A pla
 
 ## From a list of masses to a move
 
-The Python planner assigns boxes to a 5 × 4 grid with 68.75 mm spacing. It starts with heavier boxes near the center and uses simulated annealing to explore swaps. The objective is the distance between the combined center of mass and the center of the bed.
+The Python planner assigns boxes to a 5 × 4 grid with 68.75 mm spacing. It starts with heavier boxes near the center and uses simulated annealing to explore swaps. The objective is the squared distance between the combined center of mass and the center of the bed.
 
 | Stage | Implementation |
 | --- | --- |
@@ -18,7 +18,7 @@ The Python planner assigns boxes to a 5 × 4 grid with 68.75 mm spacing. It star
 | Move | [moving_with_g_code.ino](https://github.com/someone192/CoreXY-truck-loader/blob/main/moving_with_g_code.ino) uses AccelStepper on the ESP32. The belt coordinates are A = X + Y and B = X − Y. |
 | Pick and place | A NEMA 17 drives the vertical rack. A pump creates suction and a solenoid valve controls release. |
 
-I used AI to help prepare the animations. The linked code is an older snapshot. [Read the known limitations](docs/build.md) before interpreting a run. The video documents carriage motion without a payload.
+I used AI to help prepare the animations. The linked code is an older snapshot. [Read the known limitations](docs/build.md) before interpreting a run. I tested the gripper with empty jars. The hardware video shows carriage motion without a payload. The loading animation is a simulation. The moving truck platform remained unfinished.
 
 ## Reading the code
 
@@ -40,6 +40,6 @@ The previews show top and bottom traces and vias. They omit pads and copper pour
 
 ## My work
 
-I designed the frame in FreeCAD, welded it, soldered the controls, designed the boards and wrote the planner and firmware. My robotics teacher helped me with the code.
+I designed the frame in FreeCAD, welded it, soldered the controls, designed the boards and wrote the planner and firmware. My father advised me on welding. My robotics teacher helped with idler placement and debugging. A friend helped me assemble and debug the loader. I incorporated some AI-generated code in my robotics work.
 
 Related experiments include a [C++ solver with Python bindings](https://github.com/someone192/olympiad_project_pybind) and [camera detection on a test target](https://github.com/someone192/olympiad_project_cv_part).
