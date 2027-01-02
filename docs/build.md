@@ -28,7 +28,7 @@ I lost the latest firmware in 2026. The surviving ESP32 code is from the later r
 - Each G0 toggles the vacuum. A lost command can reverse the sequence. Explicit grip and release commands would avoid this coupling.
 - The bias resistors on the X and Y switch inputs still need a physical check.
 
-The earlier notes report about 0.3 mm of calculated offset for both annealing and random swaps in a 30-run comparison. The raw logs are unavailable. This value describes the plan, not measured gripper accuracy.
+The original search logs are unavailable. A later [offline comparison](https://someone192.github.io/files/report.pdf#page=4) used one 20-box example and 30 runs per method. Its results describe planned balance. I did not measure placement accuracy. The homing signs also need to be checked against the coordinate transform, as explained in the [code guide](code-guide.md).
 
 ## Design files
 
